@@ -1,0 +1,1 @@
+# Functions reached only through data (vtables, pointer tables) that the analyzer misses (tools/find-missing-functions.py --apply-high).

@@ -1,0 +1,36 @@
+<img src="docs/icon.png" alt="Need for Speed: Most Wanted icon" width="128" height="128" align="right"/>
+
+# Need for Speed: Most Wanted (Xbox 360) — native PC recompilation (static recomp) on Any360
+
+**Status: Non-functional.** Recompiled; not booted yet.
+
+**Need for Speed: Most Wanted (2005) on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC
+executable is statically recompiled (a recomp, not an emulator) into a native PC program with
+[ReXGlue](https://github.com/rexglue/rexglue-sdk) v0.10.0, and runs on [Any360](https://github.com/GaetanVigner/Any360):
+native Xbox 360 system calls and a Vulkan renderer, for Windows and Linux.
+
+**No game data and no game binaries are here.** You need your own copy of the game (the USA disc, title 454107D9).
+The recompiled C++ is generated on your machine from your disc's `default.xex`.
+
+## Build
+
+1. Extract your disc into `game\` (or make `game\` a junction to it): `default.xex`, `NFS\`, `Movies\`.
+2. `.\codegen.ps1` generates `generated\default` from `game\default.xex` (ReXGlue SDK, `-Sdk`).
+3. `.\build.ps1` builds `out\build\nfsmw.exe` with Visual Studio's Clang against the ReXGlue SDK (`-Sdk`) and an Any360
+   checkout (`-Any360`).
+4. Run `out\build\nfsmw.exe` (it finds `game\` next to it or in the repository), or pass `--game_data_root=<folder>`.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `nfsmw_manifest.toml` | ReXGlue codegen manifest |
+| `config/` | function bounds and data-only functions the analyzer misses |
+| `src/` | host app: Any360 GPU (`any360_graphics.cpp`), system calls (`any360_system.cpp`), controller lock |
+| `tools/` | `find-missing-functions.py`, `dump_image` (decrypted guest image) |
+| `docs/progress/` | progress notes |
+
+## License
+
+AGPL-3.0 (see [LICENSE](LICENSE)). Need for Speed and Most Wanted are trademarks of Electronic Arts; this project is
+not affiliated with or endorsed by them.
