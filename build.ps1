@@ -30,7 +30,7 @@ $build = Join-Path $root $BuildDir
     "-DCMAKE_CXX_COMPILER:FILEPATH=$(Join-Path $llvm 'clang++.exe')" `
     "-DCMAKE_C_COMPILER:FILEPATH=$(Join-Path $llvm 'clang.exe')" `
     "-DCMAKE_LINKER:FILEPATH=$(Join-Path $llvm 'lld-link.exe')" `
-    "-DCMAKE_MAKE_PROGRAM:FILEPATH=$ninja" "-DCMAKE_PREFIX_PATH=$Sdk" `
+    "-DCMAKE_MAKE_PROGRAM:FILEPATH=$ninja" "-DCMAKE_PREFIX_PATH=$Sdk" "-Drexglue_DIR=$(Join-Path $Sdk 'lib\cmake\rexglue')" `
     "-DANY360_REFERENCE_SDK=$Sdk" "-DNFSMW_ANY360_DIR=$Any360" "-DANY360_FFMPEG_INCLUDE=$FFmpeg" `
     "-DNFSMW_ASAN=$(if ($Asan) { 'ON' } else { 'OFF' })"
 if ($LASTEXITCODE) { throw "CMake configure failed ($LASTEXITCODE)" }
