@@ -1,0 +1,12 @@
+# Need for Speed: Most Wanted (USA disc, title 454107D9), recompiled with ReXGlue v0.10.0 (codegen.ps1).
+# One code module: default.xex.
+
+[project]
+name = "nfsmw"
+sdk_version = "0.10.0"
+game_root = "game"
+
+[entrypoint]
+file_path = "game/default.xex"
+out_directory_path = "generated/default"
+includes = ["config/overrides.toml", "config/discovered-functions.toml"]

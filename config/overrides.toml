@@ -1,0 +1,8 @@
+# Branch targets and function bounds the ReXGlue analyzer gets wrong in default.xex.
+
+[functions]
+# Reached only by a tail branch from sub_824EDC50 (b 0x824EDCF0, past sub_824EDCD0); without it the analyzer folds
+# it into sub_824EDC50 and leaves its two bne unresolved.
+0x824EDCF0 = { end = 0x824EDD58 }
+# Reached only by tail branches (b 0x8285CC90 from 0x82866474 and 0x8286912C), right after sub_8285CC60.
+0x8285CC90 = {}
