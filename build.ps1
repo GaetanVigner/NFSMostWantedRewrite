@@ -26,6 +26,9 @@ foreach ($line in $envLines) {
 }
 
 $build = Join-Path $root $BuildDir
+# CMake and Ninja print warnings on stderr: Windows PowerShell would turn them into terminating errors under Stop.
+# Failures are caught from the exit codes below.
+$ErrorActionPreference = 'Continue'
 & $cmake -S $root -B $build -G Ninja "-DCMAKE_BUILD_TYPE=$Config" `
     "-DCMAKE_CXX_COMPILER:FILEPATH=$(Join-Path $llvm 'clang++.exe')" `
     "-DCMAKE_C_COMPILER:FILEPATH=$(Join-Path $llvm 'clang.exe')" `
