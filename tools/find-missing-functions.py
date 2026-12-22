@@ -8,10 +8,8 @@ writes the HIGH-confidence ones to config/discovered-functions.toml.
   python tools/find-missing-functions.py --explain ADDR ...   detail one address
   python tools/find-missing-functions.py --selftest
 
-  --module=default|burnoutupdate (default burnoutupdate): the launcher or the game DLL.
-
-Needs a codegen run and out/image/<module>_image.bin, which the burnoutparadise_dump_image target writes:
-dump_image game BURNOUTUPDATE.XEX out/image/burnoutupdate_image.bin.
+Needs a codegen run and out/image/default_image.bin, which the nfsmw_dump_image target writes:
+dump_image game default.xex out/image/default_image.bin.
 Section layout and paths are read from the image and the manifest, not assumed.
 """
 import bisect
@@ -25,23 +23,16 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-MANIFEST = os.path.join(ROOT, 'burnoutparadise_manifest.toml')
-# --module=<name>: default (DEFAULT.XEX, the launcher) or burnoutupdate (BURNOUTUPDATE.XEX, the game DLL). Each has
-# its image dump (out/image/<name>_image.bin, from the burnoutparadise_dump_image target), its generated folder and
-# its overrides; the image's base and size come from the dump. IMAGE_SHA256 pins the supported discs.
-MODULE = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--module=')), 'burnoutupdate')
-MODULES = {
-    'default': ('DEFAULT.XEX', 0x82000000, '48a4679d7e8d752c9dd4f5525b9b6b6cec05f5d388d510d007adc8ada2e00563'),
-    'burnoutupdate': ('BURNOUTUPDATE.XEX', 0x88000000, '5d5472bf0f780abe6a34449bc6bcf7d04fc3f2541484bbc7adbd10d9b5b83edb'),
-}
-if MODULE not in MODULES:
-    sys.exit(f'--module: one of {", ".join(MODULES)}')
-GUEST_FILE, IMAGE_BASE, IMAGE_SHA256 = MODULES[MODULE]
-IMAGE_PATH = os.path.join(ROOT, 'out', 'image', f'{MODULE}_image.bin')
+MANIFEST = os.path.join(ROOT, 'nfsmw_manifest.toml')
+# One module: default.xex. Its image dump is out/image/default_image.bin (the nfsmw_dump_image target); the image's
+# base and size come from the dump. IMAGE_SHA256 pins the supported disc (USA, title 454107D9); None: not checked.
+MODULE = 'default'
+GUEST_FILE, IMAGE_BASE, IMAGE_SHA256 = 'default.xex', 0x82000000, None
+IMAGE_PATH = os.path.join(ROOT, 'out', 'image', 'default_image.bin')
 IMAGE_SIZE = None
-OVERRIDES = os.path.join(ROOT, 'config', f'{MODULE}-overrides.toml')
-DISCOVERED = os.path.join(ROOT, 'config', f'{MODULE}-discovered-functions.toml')
-REPORT = os.path.join(ROOT, 'out', f'missing-functions-report-{MODULE}.txt')
+OVERRIDES = os.path.join(ROOT, 'config', 'overrides.toml')
+DISCOVERED = os.path.join(ROOT, 'config', 'discovered-functions.toml')
+REPORT = os.path.join(ROOT, 'out', 'missing-functions-report.txt')
 CXX_EH_MAGIC = 0x19930520
 MAX_HIGH_BYTES = 0x400
 IMAGE_CHARACTERISTIC_EXEC = 0x20000000
