@@ -2,7 +2,7 @@
 
 # Need for Speed: Most Wanted (Xbox 360) — native PC recompilation (static recomp) on Any360
 
-**Status: Non-functional.** Recompiled; not booted yet.
+**Status: Alpha.** Boots on Any360 0.1.1019: intro movies (WMV) play, the title screen, the main menu and the career menu run at 60 FPS (driven by `--any360_input_script`). Reaching a race is not verified yet.
 
 **Need for Speed: Most Wanted (2005) on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC
 executable is statically recompiled (a recomp, not an emulator) into a native PC program with
