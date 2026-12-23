@@ -50,6 +50,8 @@ set(NFSMW_SOURCES
     src/any360_graphics.cpp
     src/any360_system.cpp
     src/input_lock.cpp
+    src/xdk_natives.cpp
+    src/glyph_adapter.cpp
 )
 
 if(WIN32)
@@ -68,6 +70,8 @@ add_subdirectory("${NFSMW_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(nfsmw PRIVATE any360_host_rexglue)
 # The C runtime functions Any360 has natives for, bound at build time.
 any360_bind_xdk_crt(nfsmw "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+# The pad prompts on Any360's glyph sets (src/glyph_adapter.cpp): the sets copied beside the executable.
+any360_copy_glyphs(nfsmw)
 
 # -DNFSMW_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.
