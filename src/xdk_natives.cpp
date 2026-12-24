@@ -2,21 +2,14 @@
 // the C runtime functions and the D3D GPU wait step that any360_bind_xdk_crt finds on its own (CMakeLists.txt). Each
 // binding keeps the function's own code as its fallback; --any360_xdk_natives=false runs the functions' own code
 // alone. Each address is the function with the same instructions as the one another title binds
-// (tools/native_recognise.py on Any360's db/xdk.json).
+// (tools/native_recognise.py on Any360's db/xdk.json). Only binds the verify run called are here (0 different over
+// 10 M calls on Any360 0.1.1204); the ones no route has called yet wait on the branch work/any360-0.1.1204.
 #include "any360/host/xdk_natives.h"
 
 // C runtime.
-ANY360_XDK_BIND(828501F8, CrtWcslen)
-ANY360_XDK_BIND(828502F8, CrtWcsncpy)
-ANY360_XDK_BIND(82850588, CrtWcscmp)
 ANY360_XDK_BIND(826B9470, CrtStrncpy)
-ANY360_XDK_BIND(826BC0C0, CrtStrchr)
-ANY360_XDK_BIND(826BB468, CrtStrncat)
-ANY360_XDK_BIND(828502E0, CrtToupper)
 ANY360_XDK_BIND(826B9458, CrtTolower)
-ANY360_XDK_BIND(826BB0B0, CrtFinite)
 ANY360_XDK_BIND(826BB0D0, CrtIsnan)
-ANY360_XDK_BIND(826C05F8, CrtSptype)
 ANY360_XDK_BIND(826B94D0, CrtGetExp)
 ANY360_XDK_BIND(826C0580, CrtGetExp)
 ANY360_XDK_BIND(826B94E8, CrtSetExp)
@@ -25,11 +18,6 @@ ANY360_XDK_BIND(826C0558, CrtSetExp)
 // XAPI.
 ANY360_XDK_BIND(8262ECF0, XapiGetLastError)
 ANY360_XDK_BIND(8262ECA0, XapiSetLastError)
-// XMemSet: its vectors stepped by the global 0x828F28A8.
-ANY360_XDK_BIND_WITH(8289DB70, XMemSet, 0x828F28A8)
-
-// libpng 1.0.5's png_read_filter_row.
-ANY360_XDK_BIND(8267BB08, PngReadFilterRow)
 
 // D3D runtime functions that read no device field.
 ANY360_XDK_BIND(82587C80, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
