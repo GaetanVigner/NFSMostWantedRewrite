@@ -34,3 +34,11 @@ ANY360_XDK_BIND(8267BB08, PngReadFilterRow)
 // D3D runtime functions that read no device field.
 ANY360_XDK_BIND(82587C80, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
 ANY360_XDK_BIND(82588068, D3dState<::any360::host::rexglue::xdk::d3d_state::TextureLevelBytes>)
+
+// XAudio's fill, one loop at seven counts in this build (fn-handler, Any360 0.1.1174): the five sizes its unit tests
+// cover. 828613B8 (128) and 828612E8 (16384) wait for their tests.
+ANY360_XDK_BIND_WITH(82861488, XAudioFill, 256)
+ANY360_XDK_BIND_WITH(82861350, XAudioFill, 512)
+ANY360_XDK_BIND_WITH(828614F0, XAudioFill, 1024)
+ANY360_XDK_BIND_WITH(82861420, XAudioFill, 2048)
+ANY360_XDK_BIND_WITH(82861558, XAudioFill, 4096)
