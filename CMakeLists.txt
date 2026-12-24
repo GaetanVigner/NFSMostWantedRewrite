@@ -51,6 +51,7 @@ set(NFSMW_SOURCES
     src/any360_system.cpp
     src/xdk_natives.cpp
     src/glyph_adapter.cpp
+    src/frame_handshake.cpp  # off unless --nfsmw_handshake_native=true (docs/NATIVE_REWRITES.md, entry 1)
 )
 
 if(WIN32)
