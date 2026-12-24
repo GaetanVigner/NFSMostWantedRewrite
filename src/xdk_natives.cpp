@@ -21,4 +21,5 @@ ANY360_XDK_BIND(8262ECA0, XapiSetLastError)
 
 // D3D runtime functions that read no device field.
 ANY360_XDK_BIND(82587C80, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
-ANY360_XDK_BIND(82588068, D3dState<::any360::host::rexglue::xdk::d3d_state::TextureLevelBytes>)
+// D3D_TextureLevelBytes 82588068 is not bound: this XDK build aligns the height to 32 blocks for every kind, and
+// Any360's native skips that for kind 0 (newer builds); fn-handler sends the variant for this build.
