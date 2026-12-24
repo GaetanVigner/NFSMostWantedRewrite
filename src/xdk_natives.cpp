@@ -20,9 +20,9 @@ ANY360_XDK_BIND(8262ECF0, XapiGetLastError)
 ANY360_XDK_BIND(8262ECA0, XapiSetLastError)
 
 // D3D runtime functions that read no device field.
-// FormatBlock: proved over every input by reading this title's copy in full (a pure function of the format; the
-// same result as Any360's table for every format, the same two writes in the same order) and by fn-handler's automatic
-// test on this title's code, not by a self-test launch.
+// FormatBlock: in-game verify with calls, 0 different (--any360_xdk_verify, Any360 0.1.1204: race route 103,410 calls,
+// menus/saves/audio route 71,989 calls). Reading its code is not a proof; fn-handler's test on this title's code comes in
+// landing 4.
 ANY360_XDK_BIND(82587C80, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
 // D3D_TextureLevelBytes 82588068 is not bound: this XDK build aligns the height to 32 blocks for every kind, and
 // Any360's native skips that for kind 0 (newer builds); fn-handler sends the variant for this build.
