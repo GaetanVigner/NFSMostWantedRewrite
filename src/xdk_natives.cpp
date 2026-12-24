@@ -24,5 +24,7 @@ ANY360_XDK_BIND(8262ECA0, XapiSetLastError)
 // menus/saves/audio route 71,989 calls). Reading its code is not a proof; fn-handler's test on this title's code comes in
 // landing 4.
 ANY360_XDK_BIND(82587C80, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
-// D3D_TextureLevelBytes 82588068 is not bound: this XDK build aligns the height to 32 blocks for every kind, and
-// Any360's native skips that for kind 0 (newer builds); fn-handler sends the variant for this build.
+// D3D_TextureLevelBytes: this XDK build aligns the height to 32 blocks for every kind, the older runtimes' form
+// (TextureLevelBytes32, Any360 0.1.1324; the build stops on the wrong form, tools/d3d_level_bytes.py). Unproven until the
+// self-test runs it on this title's code.
+ANY360_XDK_BIND(82588068, D3dState<::any360::host::rexglue::xdk::d3d_state::TextureLevelBytes32>)
