@@ -52,6 +52,12 @@ set(NFSMW_SOURCES
     src/xdk_natives.cpp
     src/glyph_adapter.cpp
 )
+# The deferred-command handoff rewritten natively (docs/NATIVE_REWRITES.md, entry 1); OFF builds the title's own
+# Sleep(0) loops, for an A/B on the same Any360 version.
+option(NFSMW_HANDSHAKE_NATIVE "Native deferred-command handoff (src/frame_handshake.cpp)" ON)
+if(NFSMW_HANDSHAKE_NATIVE)
+    list(APPEND NFSMW_SOURCES src/frame_handshake.cpp)
+endif()
 
 if(WIN32)
     add_executable(nfsmw WIN32 ${NFSMW_SOURCES})

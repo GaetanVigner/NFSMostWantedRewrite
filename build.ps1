@@ -9,7 +9,8 @@ param(
     # audio group of the system binding stays on the runtime.
     [string]$FFmpeg = 'F:\Crackdown\ffmpeg-headers',
     [string]$Target = '',  # one target only (for example nfsmw_dump_image)
-    [switch]$Asan  # AddressSanitizer over Any360 and the glue (use another -BuildDir)
+    [switch]$Asan,  # AddressSanitizer over Any360 and the glue (use another -BuildDir)
+    [switch]$NoHandshakeNative  # the title's own Sleep(0) handoff (A/B baseline)
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -35,7 +36,7 @@ $ErrorActionPreference = 'Continue'
     "-DCMAKE_LINKER:FILEPATH=$(Join-Path $llvm 'lld-link.exe')" `
     "-DCMAKE_MAKE_PROGRAM:FILEPATH=$ninja" "-DCMAKE_PREFIX_PATH=$Sdk" "-Drexglue_DIR=$(Join-Path $Sdk 'lib\cmake\rexglue')" `
     "-DANY360_REFERENCE_SDK=$Sdk" "-DNFSMW_ANY360_DIR=$Any360" "-DANY360_FFMPEG_INCLUDE=$FFmpeg" `
-    "-DNFSMW_ASAN=$(if ($Asan) { 'ON' } else { 'OFF' })"
+    "-DNFSMW_ASAN=$(if ($Asan) { 'ON' } else { 'OFF' })" "-DNFSMW_HANDSHAKE_NATIVE=$(if ($NoHandshakeNative) { 'OFF' } else { 'ON' })"
 if ($LASTEXITCODE) { throw "CMake configure failed ($LASTEXITCODE)" }
 if ($Target) { & $cmake --build $build --target $Target } else { & $cmake --build $build }
 if ($LASTEXITCODE) { throw "Build failed ($LASTEXITCODE)" }
