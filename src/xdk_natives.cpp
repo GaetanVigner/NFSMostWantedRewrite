@@ -42,3 +42,8 @@ ANY360_XDK_BIND_WITH(82861350, XAudioFill, 512)
 ANY360_XDK_BIND_WITH(828614F0, XAudioFill, 1024)
 ANY360_XDK_BIND_WITH(82861420, XAudioFill, 2048)
 ANY360_XDK_BIND_WITH(82861558, XAudioFill, 4096)
+
+// Matched by fn-handler (Any360 0.1.1222); need Any360 0.1.1222 or later.
+ANY360_XDK_BIND(826BD840, CrtStrrchr)                                               // strrchr
+ANY360_XDK_BIND_WITH(826B9870, CrtAtan2, ::any360::xdk::CrtAtan2Build{0x828E1000})  // atan2
+ANY360_XDK_BIND(825A23A8, D3dState<::any360::host::rexglue::xdk::d3d_state::FlushCpuRange>)  // D3D_FlushCpuCacheRange
