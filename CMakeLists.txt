@@ -69,13 +69,8 @@ set(NFSMW_ANY360_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../Any360" CACHE PATH "Any360 
 add_subdirectory("${NFSMW_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(nfsmw PRIVATE any360_host_rexglue)
 # The C runtime functions Any360 has natives for, bound at build time.
-# Left out of the automatic picks until a route calls them or their test lands (the verify run on 0.1.1204 had 0
-# calls): strncmp, the 15 number parsers. The 10 character-class functions are picked (proven on this title's code,
-# fn-handler a811f881, 0 different; Any360 0.1.1324).
-any360_bind_xdk_crt(nfsmw "${CMAKE_CURRENT_SOURCE_DIR}/generated/default"
-    826B9A70
-    826B93B0 826B93C0 826B93D0 826B93E0 826B9400 826C2E38 826C3130 826C3150
-    826C3170 826C3190 826C31B0 826C3488 826C34A8 826C34C8 826C34E8)
+# Every pick is proven (verify with calls, or fn-handler's test on this title's code, Any360 0.1.1439): none left out.
+any360_bind_xdk_crt(nfsmw "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 # The pad prompts on Any360's glyph sets (src/glyph_adapter.cpp): the sets copied beside the executable.
 any360_copy_glyphs(nfsmw)
 
