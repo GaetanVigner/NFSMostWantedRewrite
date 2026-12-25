@@ -5,8 +5,8 @@
 // ready) and by the worker sub_82441B60 (0: the queue has run). sub_82441B60 and sub_82441DB0 are bound here whole,
 // their statements kept from the recompiled code except the wait; sub_82441EF0 runs its own code, then notifies.
 //
-// Off by default: --nfsmw_handshake_native=true turns it on, so one executable runs both arms of the A/B. Off, the three
-// functions run the title's own code (the Sleep(0) loops).
+// On by default since the check run proved it (docs/NATIVE_REWRITES.md); --nfsmw_handshake_native=false runs the three
+// functions' own code (the Sleep(0) loops), so one executable still runs both arms.
 #include <rex/cvar.h>
 
 #include <atomic>
@@ -22,7 +22,7 @@ DECLARE_REX_FUNC(sub_8262EA20);
 DECLARE_REX_FUNC(sub_823C8290);
 DECLARE_REX_FUNC(sub_8262DC20);
 
-REXCVAR_DEFINE_BOOL(nfsmw_handshake_native, false, "NFSMW",
+REXCVAR_DEFINE_BOOL(nfsmw_handshake_native, true, "NFSMW",
                     "Wait on a host condition variable instead of the title's Sleep(0) loops at the frame handoff");
 
 REXCVAR_DEFINE_BOOL(nfsmw_handshake_check, false, "NFSMW",
