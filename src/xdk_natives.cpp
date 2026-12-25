@@ -25,6 +25,9 @@ ANY360_XDK_BIND(8262ECA0, XapiSetLastError)
 // landing 4.
 ANY360_XDK_BIND(82587C80, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
 // D3D_TextureLevelBytes: this XDK build aligns the height to 32 blocks for every kind, the older runtimes' form
-// (TextureLevelBytes32, Any360 0.1.1324; the build stops on the wrong form, tools/d3d_level_bytes.py). Unproven until the
-// self-test runs it on this title's code.
+// (TextureLevelBytes32, Any360 0.1.1324; the build stops on the wrong form, tools/d3d_level_bytes.py). Proven: the
+// in-game verify runs it with calls, 0 different (Any360 0.1.1324: race route 81,421 calls, menus/saves/audio route 53,644).
 ANY360_XDK_BIND(82588068, D3dState<::any360::host::rexglue::xdk::d3d_state::TextureLevelBytes32>)
+// D3D_FlushCpuCacheRange: in-game verify with calls at its own address, 0 different (Any360 0.1.1391: race route 519,891
+// calls, menus/saves/audio route 50,700; db/native_proofs.json).
+ANY360_XDK_BIND(825A23A8, D3dState<::any360::host::rexglue::xdk::d3d_state::FlushCpuRange>)
