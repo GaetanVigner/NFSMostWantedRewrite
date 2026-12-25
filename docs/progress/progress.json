@@ -1,0 +1,41 @@
+{
+ "title": "Need for Speed: Most Wanted",
+ "date": "2026-12-25",
+ "any360": "0.1.1439 (721e4d42)",
+ "system_calls": {
+  "total": 353,
+  "any360": 306,
+  "opt-in": 0,
+  "ready": 0,
+  "unbound": 15,
+  "runtime": 0,
+  "stub": 32,
+  "missing": 0
+ },
+ "gpu_units": {
+  "total": 286,
+  "native": 285,
+  "bound": true
+ },
+ "functions": {
+  "total": 55791,
+  "native": 31,
+  "verified": 0,
+  "library": 6078,
+  "middleware": 306,
+  "recompiled": 49376
+ },
+ "game_functions": {
+  "total": 49376,
+  "native": 0,
+  "verified": 0
+ },
+ "instructions": {
+  "total": 2041401,
+  "native": 1050,
+  "verified": 0,
+  "library": 301163,
+  "middleware": 12613,
+  "recompiled": 1726575
+ }
+}
