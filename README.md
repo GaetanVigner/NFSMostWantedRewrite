@@ -12,6 +12,19 @@ native Xbox 360 system calls and a Vulkan renderer, for Windows and Linux.
 **No game data and no game binaries are here.** You need your own copy of the game (the USA disc, title 454107D9).
 The recompiled C++ is generated on your machine from your disc's `default.xex`.
 
+<!-- progress:begin -->
+[![Need for Speed: Most Wanted: rewrite progress](docs/progress/progress.svg)](docs/progress/PROGRESS.md)
+
+| | Where it stands |
+|---|---|
+| **System calls** | 306 of 353 on `any360::sys`, 15 more in Any360 but not bound yet (ReXGlue answers them), 32 stubs |
+| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 286 Xbox 360 GPU features |
+| **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
+| **Game code** | 0 of 49,376 functions rewritten in C++ (0%) |
+
+Updated 2026-12-25, built and tested with Any360 0.1.1439 (721e4d42). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+<!-- progress:end -->
+
 ## Build
 
 1. Extract your disc into `game\` (or make `game\` a junction to it): `default.xex`, `NFS\`, `Movies\`.
