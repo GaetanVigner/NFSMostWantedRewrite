@@ -30,7 +30,14 @@ Expected (Quick Race bench, lot G or R, 4 cores):
   condition variable's wake latency (tens of microseconds a frame against an immediate Sleep(0) return).
 
 Switch: `--nfsmw_handshake_native` (default false) picks the rewrite or the title's own loops at launch, read once,
-so one executable runs both arms. The default flips to true only if the A/B wins with no hitch.
+so one executable runs both arms. The default flips to true only if the A/B wins with no hitch and the check below
+proves the rewrite.
+
+Check: `--nfsmw_handshake_check=true` checks the handoff's rules from outside the three functions, in both arms: 1 is
+stored only when the word was 0; sub_82441DB0 returns (worker running) only once the word is not 1 and the queue is
+empty; on, the worker takes each 1 exactly once. Every 5 s a line "handshake: N cycles, D different" gives the totals.
+The proof is the native arm's last line with N well above zero and 0 different, the title's arm giving the same
+cycles a frame (cycles over frames, from the FPS lines of the same log) on the same route.
 
 Seen so far (untimed, not a measure): on the Quick Race route, 300 s, the 0.1.1204 verify run with the rewrite had no
 "zero delays" or "spin pacing" line; the 0.1.1224 smoke run without it had 300 and 29 (boot: thread 8 at 81%; race:
