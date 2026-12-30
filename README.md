@@ -1,5 +1,3 @@
-<img src="docs/icon.png" alt="Need for Speed: Most Wanted icon" width="128" height="128" align="right"/>
-
 # Need for Speed: Most Wanted (Xbox 360) — native PC recompilation (static recomp) on Any360
 
 **Status: Alpha.** Runs on Any360 0.1.1204 or later and plays a Quick Race: intro movies (WMV), title, menus, then a 3-car sprint (scripted input: `--any360_input_script`), back to the Quick Race menu afterwards. The library functions Any360 knows and this route calls run as native host code, checked against the game's own code: 10,000,000 calls, 0 different (`--any360_xdk_verify`, Any360 0.1.1204); binds no route has called yet are left out until one does. The menus' button prompts follow the player's bindings and pad family (keyboard shown as keys). Not checked yet: steering through a full race, audio, saves.
